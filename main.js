@@ -87,8 +87,10 @@ function frame() {
   for (const p of proj) {
     const persp = 3 / (3 - p.z);
     const px = ox + p.x * scale * persp, py = oy + p.y * scale * persp;
-    const l = 0.18 + p.diff * 0.75 + p.g * 0.08;
-    const cr = 200 * l + p.rim * 60, cg = 110 * l + p.rim * 30, cb = 55 * l + p.rim * 90;
+    const l = Math.min(1, 0.12 + p.diff * 0.85 + p.g * 0.08);
+    const mix = (a, b, t) => a + (b - a) * t;
+    let cr = mix(52, 245, l), cg = mix(72, 241, l), cb = mix(60, 232, l);
+    cr = mix(cr, 190, p.rim * 0.6); cg = mix(cg, 120, p.rim * 0.6); cb = mix(cb, 135, p.rim * 0.6);
     ctx.fillStyle = `rgb(${cr | 0},${cg | 0},${cb | 0})`;
     const s = (1.6 + p.g * 1.2) * persp;
     ctx.fillRect(px - s / 2, py - s / 2, s, s);

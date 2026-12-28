@@ -71,7 +71,8 @@ function frame() {
     return [x1 * cy + z2 * sy, y2, -x1 * sy + z2 * cy];
   };
 
-  const scale = Math.min(w, h) * 0.27;
+  const breath = running ? 1 + Math.sin(performance.now() / 1400) * 0.04 : 1;
+  const scale = Math.min(w, h) * 0.27 * breath;
   const ox = w * 0.5 + tilt.x * 14, oy = h * 0.62 + tilt.y * 10;
 
   const proj = points.map(p => {

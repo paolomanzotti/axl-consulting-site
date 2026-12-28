@@ -150,7 +150,8 @@ ul, ol { list-style: none; }
   transition: transform .5s cubic-bezier(.2,.7,.2,1);
 }
 .work__item:hover .work__img { transform: scale(.98); }
-.work__img span { font-weight: 300; font-size: clamp(56px, 7vw, 104px); letter-spacing: -.04em; color: var(--cream); mix-blend-mode: overlay; }
+.note { margin-top: 48px; max-width: 70ch; font-size: 13px; color: var(--muted); }
+.work__img span { font-weight: 300; font-size: clamp(44px, 5vw, 80px); letter-spacing: -.04em; color: var(--cream); mix-blend-mode: overlay; }
 .work__img--a { background: radial-gradient(circle at 30% 70%, #ff7a2a, transparent 55%), radial-gradient(circle at 80% 20%, #7c5cff, transparent 50%), #2a1d17; }
 .work__img--b { background: radial-gradient(circle at 70% 70%, #2fe4ff, transparent 55%), radial-gradient(circle at 20% 20%, #9dff6a, transparent 45%), #1b2220; }
 .work__img--c { background: radial-gradient(circle at 50% 80%, #ff4fd8, transparent 55%), radial-gradient(circle at 80% 10%, #ffd23f, transparent 45%), #241a22; }
